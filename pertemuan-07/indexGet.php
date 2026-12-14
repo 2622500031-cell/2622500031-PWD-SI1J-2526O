@@ -1,14 +1,14 @@
-  <?php
-  // P7: penggunaan GET
-if (isset($_GET['nama'])) {
-  $nama = $_GET['nama'];
-  echo "Nama yang diterima: " . htmlspecialchars($nama, ENT_QUOTES, 'UTF-8');
-}
-// P6: PHP dasar dan pemrograman sisi peladen
+<?php
+// P7 : menangkap nilai dari input form
+echo $_GET['nama'] . " ";
+echo $_GET['email'] . " ";
+echo $_GET['semester'] . " ";
 
+
+// P6: PHP dasar dan pemrograman sisi peladen\
 // Bagian 1: Variabel dan konstanta
-$nim = "2622500031";
-$namaMahasiswa = "Verinda Viola";
+$nim = "2622500056";
+$namaMahasiswa = "Theresa Alpansi";
 $programStudi = "SI";
 $tahunAkademik = "2026/2027";
 $semester = 2;
@@ -17,6 +17,7 @@ $statusAktif = true;
 $catatanTambahan = null;
 
 const NAMA_MATA_KULIAH = "Pemrograman Web Dasar";
+const PROFIL_GITHUB = "satpamal";
 
 // Bagian 2: Operator
 $batasSemester = 8;
@@ -54,11 +55,10 @@ switch ($programStudi) {
 
 // Status mahasiswa dengan operator ternary
 $teksStatus = $statusAktif ? "Aktif" : "Tidak aktif";
-const PROFIL_GITHUB = "2622500031-cell";
 ?>
-
 <!doctype html>
 <html lang="id">
+
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -101,10 +101,8 @@ const PROFIL_GITHUB = "2622500031-cell";
           pada tahun akademik <?= $tahunAkademik ?>.
         </p>
 
-        <img
-          src="img/foto-profil.jpeg"
-          alt="Foto profil Verinda Viola"
-          width="150" />
+        <img src="img/foto-profil.jpeg"
+     alt="Foto profil Theresa Alpansi" />
       </section>
 
       <section id="about">
@@ -181,13 +179,13 @@ const PROFIL_GITHUB = "2622500031-cell";
 
         <p>
           Kunjungi
-          <a
-            target="_blank"
-            rel="noopener noreferrer"
-          href="https://github.com/2622500031-cell">profil GitHub saya</a>.
+          <a target="_blank" rel="noopener noreferrer"
+   href="https://github.com/<?= rawurlencode(PROFIL_GITHUB) ?>">
+   profil GitHub saya
+</a>
         </p>
 
-        <form id="contactForm" action="indexGet.php" method="get" novalidate>
+        <form id="contactForm" action="index.php" method="get" novalidate>
           <div class="form-group">
             <label for="nama">Nama Lengkap</label>
             <input
